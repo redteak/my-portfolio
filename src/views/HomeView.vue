@@ -240,4 +240,49 @@ h1 {
     }
   }
 }
+// 手機版改為上下排列，保留桌面版樣式。
+@media (max-width: 768px) {
+  .hero {
+    min-height: auto;
+    flex-direction: column;
+    align-items: stretch;
+    gap: 2.5rem;
+    padding: 2.5rem 1.5rem;
+  }
+
+  .hero-content {
+    min-width: 0;
+  }
+
+  h1 {
+    font-size: clamp(2rem, 7vw, 3rem);
+    overflow-wrap: anywhere;
+  }
+
+  .subtitle {
+    font-size: 1rem;
+  }
+
+  .description {
+    font-size: 1rem;
+  }
+
+  .tech-list {
+    gap: 0.5rem;
+    margin: 1.25rem 0;
+
+    span {
+      padding: 0.4rem 0.8rem;
+    }
+  }
+
+  .hero-image {
+    width: min(78vw, 320px);
+    height: min(78vw, 320px);
+  }
+
+  .social-links {
+    gap: 1.25rem;
+  }
+}
 </style>
