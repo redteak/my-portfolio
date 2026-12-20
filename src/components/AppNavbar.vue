@@ -1,8 +1,33 @@
 <script setup lang="ts">
+import { ref } from 'vue'
 import { RouterLink } from 'vue-router'
 import { useTranslation } from '@/locales'
 
 const { t } = useTranslation()
+const contactDialog = ref<HTMLDialogElement | null>(null)
+const copyStatus = ref('')
+
+// 在此填入個人聯絡資料。
+const contactDetails = {
+  instagram: 'https://www.instagram.com/z.t.h_123/',
+  github: 'https://github.com/redteak',
+  email: 'zxc5643123@gmail.com',
+}
+
+function openContact() {
+  copyStatus.value = ''
+  contactDialog.value?.showModal()
+}
+
+async function copyEmail() {
+  if (!contactDetails.email) return
+  try {
+    await navigator.clipboard.writeText(contactDetails.email)
+    copyStatus.value = t.value.contact.copied
+  } catch {
+    copyStatus.value = t.value.contact.copyFailed
+  }
+}
 </script>
 
 <template>
@@ -23,13 +48,32 @@ const { t } = useTranslation()
           <RouterLink to="/resume">{{ t.nav.resume }}</RouterLink>
         </nav>
 
-        <RouterLink to="/resume" class="contact-btn">
-          {{ t.nav.contact }}
-        </RouterLink>
+        <button type="button" class="contact-btn" @click="openContact">{{ t.nav.contact }}</button>
       </div>
 
     </div>
   </header>
+    <!-- 聯絡資訊彈窗 -->
+    <dialog ref="contactDialog" class="contact-dialog" @click.self="contactDialog?.close()">
+      <button class="dialog-close" type="button" :aria-label="t.contact.close" @click="contactDialog?.close()">×</button>
+      <h2>{{ t.contact.title }}</h2>
+      <div class="social-links">
+        <a v-if="contactDetails.instagram" :href="contactDetails.instagram" target="_blank" rel="noopener noreferrer">Instagram</a>
+        <button v-else type="button" disabled>Instagram</button>
+        <a v-if="contactDetails.github" :href="contactDetails.github" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <button v-else type="button" disabled>GitHub</button>
+      </div>
+      <div class="contact-row">
+        <strong>{{ t.contact.email }}</strong>
+        <span>{{ contactDetails.email || '—' }}</span>
+        <button type="button" :disabled="!contactDetails.email" @click="copyEmail">{{ t.contact.copy }}</button>
+      </div>
+      <p v-if="copyStatus" role="status">{{ copyStatus }}</p>
+      <div class="contact-row">
+        <strong>{{ t.contact.hours }}</strong>
+        <span>{{ t.contact.hoursValue }}</span>
+      </div>
+    </dialog>
 </template>
 
 <style lang="scss" scoped>
@@ -106,4 +150,68 @@ const { t } = useTranslation()
     gap: 36px;
   }
 }
+
+/* 聯絡彈窗沿用全站主題色 */
+.contact-dialog {
+  position: fixed;
+  width: min(90vw, 420px);
+  margin: auto;
+  padding: 1.75rem;
+  border: 1px solid var(--border);
+  border-radius: 1rem;
+  background: var(--surface);
+  color: var(--text-main);
+  box-shadow: var(--shadow);
+
+  &::backdrop {
+    background: rgb(15 23 42 / 55%);
+  }
+
+  h2 {
+    margin-bottom: 1.25rem;
+    font-size: 1.5rem;
+    font-weight: 700;
+  }
+
+  button, a {
+    cursor: pointer;
+  }
+
+  button:disabled {
+    opacity: 0.5;
+    cursor: default;
+  }
+}
+
+.dialog-close {
+  position: absolute;
+  top: 0.75rem;
+  right: 0.75rem;
+  border: 0;
+  background: transparent;
+  color: var(--text-main);
+  font-size: 1.5rem;
+}
+
+.social-links, .contact-row {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-top: 1rem;
+}
+
+.social-links > *, .contact-row button {
+  padding: 0.4rem 0.75rem;
+  border: 1px solid var(--border);
+  border-radius: 0.5rem;
+  background: var(--surface-hover);
+  color: var(--text-main);
+}
+
+.contact-row span {
+  overflow-wrap: anywhere;
+  color: var(--text-secondary);
+}
+
 </style>
