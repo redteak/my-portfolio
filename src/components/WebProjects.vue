@@ -22,6 +22,7 @@ const selectedProjectId = ref<string | null>(null)
 const imageExpanded = ref(false)
 const slideDirection = ref(1)
 
+
 const projects = computed(() => t.value.projects.items)
 
 // 以取餘數循環取得資料；offset 為 ±2 的兩張卡片只作淡化預覽。
@@ -138,23 +139,23 @@ onUnmounted(() => {
         <!-- 五格循環看板：兩側預覽，中間三張卡片可開啟詳情 -->
         <Transition name="card-shift">
           <div :key="centerCursor" class="project-row" aria-live="polite">
-          <article v-for="{ project, logicalIndex, offset } in visibleProjects" :key="logicalIndex" class="project-slot"
-            :class="{ 'project-slot--edge': Math.abs(offset) === 2 }">
-            <button class="project-card" type="button" :disabled="Math.abs(offset) === 2"
-              :aria-label="`${t.projects.openDetails}: ${project.title}`" @click="selectedProjectId = project.id">
-              <span class="thumbnail"><img :src="projectImages[project.id]" :alt="project.title" /></span>
-              <span class="project-copy">
-                <span class="project-title">{{ project.title }}</span>
-                <span class="project-overview">{{ project.overview }}</span>
-                <span class="project-meta">
-                  <span class="meta-item"><b>{{ t.projects.interfaceLabel }}</b><span>{{ project.interface
-                      }}</span></span>
-                  <span class="meta-item"><b>{{ t.projects.dateLabel }}</b><span>{{ project.date }}</span></span>
+            <article v-for="{ project, logicalIndex, offset } in visibleProjects" :key="logicalIndex"
+              class="project-slot" :class="{ 'project-slot--edge': Math.abs(offset) === 2 }">
+              <button class="project-card" type="button" :disabled="Math.abs(offset) === 2"
+                :aria-label="`${t.projects.openDetails}: ${project.title}`" @click="selectedProjectId = project.id">
+                <span class="thumbnail"><img :src="projectImages[project.id]" :alt="project.title" /></span>
+                <span class="project-copy">
+                  <span class="project-title">{{ project.title }}</span>
+                  <span class="project-overview">{{ project.overview }}</span>
+                  <span class="project-meta">
+                    <span class="meta-item"><b>{{ t.projects.interfaceLabel }}</b><span>{{ project.interface
+                        }}</span></span>
+                    <span class="meta-item"><b>{{ t.projects.dateLabel }}</b><span>{{ project.date }}</span></span>
+                  </span>
                 </span>
-              </span>
-            </button>
-          </article>
-        </div>
+              </button>
+            </article>
+          </div>
         </Transition>
 
         <!-- 右箭頭：循環切換至下一個作品 -->
@@ -184,7 +185,8 @@ onUnmounted(() => {
             <img :src="projectImages[selectedProject.id]" :alt="selectedProject.title" />
           </button>
           <!-- 點擊圖片放大，再點一下縮回 -->
-          <button v-if="imageExpanded" class="image-expanded" type="button" @pointerdown="startImageDrag" @pointermove="moveImageDrag" @click="closeExpandedImage">
+          <button v-if="imageExpanded" class="image-expanded" type="button" @pointerdown="startImageDrag"
+            @pointermove="moveImageDrag" @click="closeExpandedImage">
             <img draggable="false" :src="projectImages[selectedProject.id]" :alt="selectedProject.title" />
           </button>
           <div class="modal-content">
@@ -196,10 +198,16 @@ onUnmounted(() => {
               <span v-for="technology in selectedProject.technologies" :key="technology">{{ technology }}</span>
             </div>
             <!-- GitHub 原始碼連結 -->
-            <a class="github-link" :href="selectedProject.githubUrl" target="_blank" rel="noopener noreferrer">
+            <a v-if='selectedProject.githubUrl' class="github-link" :href="selectedProject.githubUrl" target="_blank"
+              rel="noopener noreferrer">
               <i class="bi bi-github" aria-hidden="true"></i>
               <span>{{ t.projects.githubLabel }}</span>
               <span class="github-url">{{ selectedProject.githubUrl }}</span>
+            </a>
+            <a v-else class="github-link">
+              <i class="bi bi-github" aria-hidden="true"></i>
+              <span>{{ t.projects.githubLabel }}</span>
+              <span class="github-url">尚無連結</span>
             </a>
             <!-- 作品介面與開發日期 -->
             <dl class="modal-facts">
@@ -450,6 +458,7 @@ onUnmounted(() => {
 .carousel--left {
   --slide-dir: -1;
 }
+
 .carousel-arrow {
   position: absolute;
   z-index: 5;
@@ -795,6 +804,7 @@ onUnmounted(() => {
 }
 
 @media (prefers-reduced-motion: reduce) {
+
   .card-shift-enter-active,
   .card-shift-leave-active {
     transition-duration: 1ms;
@@ -814,9 +824,11 @@ onUnmounted(() => {
   object-fit: cover;
   border-radius: inherit;
 }
+
 .modal-thumbnail img {
   object-fit: contain;
 }
+
 .modal-thumbnail {
   cursor: zoom-in;
 }

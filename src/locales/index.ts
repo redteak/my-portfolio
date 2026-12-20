@@ -159,7 +159,7 @@ const zhTW = {
         overview: '協助直播營運者評估商品組合與定價策略，提升選品及促銷決策效率。',
         interface: 'Angular',
         date: '2026/07',
-        githubUrl: 'https://github.com/example/live-group-pricing',
+        githubUrl: '',
         description:
           '模擬整合商品資料、組合方案與價格分析的決策工具，讓營運者能快速比較不同方案並掌握促銷規劃。',
         technologies: ['Vue 3', 'TypeScript', 'Spring Boot', 'MySQL'],
@@ -181,7 +181,7 @@ const zhTW = {
         overview: '以個人網站呈現經歷、作品與技能，支援中英文及亮暗主題。',
         interface: 'Vue 3',
         date: '2026/12',
-        githubUrl: 'https://github.com/example/vue-portfolio',
+        githubUrl: 'https://github.com/redteak/my-portfolio',
         description:
           '使用 Vue 3 與 TypeScript 建置的個人網站，包含可擴充的作品展示、經歷時間軸與共用的語言和主題設定。',
         technologies: ['Vue 3', 'TypeScript', 'SCSS', 'Vite'],
@@ -192,7 +192,7 @@ const zhTW = {
         overview: '將生成式 AI 融入程式撰寫、問題分析與除錯流程。',
         interface: '開發工作流程',
         date: '2026/12',
-        githubUrl: 'https://github.com/example/ai-dev-workflow',
+        githubUrl: '',
         description:
           '整理 AI 協作開發的實作流程，透過明確需求描述、分步驗證與程式碼檢視，協助加快學習和除錯。',
         technologies: ['AI', 'TypeScript', 'Vue 3'],
@@ -384,7 +384,7 @@ const en = {
           'Helps livestream operators evaluate product bundles and pricing strategies for promotions.',
         interface: 'Angular',
         date: 'Jul 2026',
-        githubUrl: 'https://github.com/example/live-group-pricing',
+        githubUrl: '',
         description:
           'A concept decision tool combining product data, bundle options, and price analysis so operators can compare plans and prepare promotions efficiently.',
         technologies: ['Vue 3', 'TypeScript', 'Spring Boot', 'MySQL'],
@@ -408,7 +408,7 @@ const en = {
           'A personal website for experience, projects, and skills with bilingual and theme support.',
         interface: 'Vue 3',
         date: 'Dec 2026',
-        githubUrl: 'https://github.com/example/vue-portfolio',
+        githubUrl: 'https://github.com/redteak/my-portfolio',
         description:
           'A personal website built with Vue 3 and TypeScript, featuring expandable project entries, an experience timeline, and shared language and theme settings.',
         technologies: ['Vue 3', 'TypeScript', 'SCSS', 'Vite'],
@@ -419,7 +419,7 @@ const en = {
         overview: 'Exploring generative AI for coding, problem analysis, and debugging.',
         interface: 'Development workflow',
         date: 'Dec 2026',
-        githubUrl: 'https://github.com/example/ai-dev-workflow',
+        githubUrl: '',
         description:
           'A practical workflow for AI-assisted development using clear requirements, incremental validation, and code review to support learning and debugging.',
         technologies: ['AI', 'TypeScript', 'Vue 3'],
